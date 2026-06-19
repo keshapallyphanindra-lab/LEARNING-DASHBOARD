@@ -54,8 +54,8 @@ export const StudentProvider = ({ children }) => {
   const [notifications, setNotifications] = useState(mockNotifications);
 
   const [userProfile, setUserProfile] = useState({
-    name: 'Arun',
-    email: 'arunreddy@example.com',
+    name: 'Phani',
+    email: 'phani@gmail.com',
     skills: ['React', 'TypeScript', 'Java', 'Python', 'AI'],
     learningGoals: ['Complete React in 30 days', 'Master DSA challenges', 'Build ML models'],
     scores: { React: 82, Java: 90, AI: 88, Python: 60, DSA: 65 }

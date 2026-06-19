@@ -13,15 +13,15 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-20 transition-colors duration-300">
+    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-20 transition-colors duration-300 shadow-lg shadow-slate-200/30">
       <div className="flex flex-col">
-        <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-500/20">
+        <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-200">
+          <div className="p-2.5 bg-amber-200/70 text-amber-700 rounded-xl border border-amber-200">
             <GraduationCap className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="font-extrabold text-sm text-slate-850 dark:text-slate-100 tracking-wider">LEARNFLOW</h1>
-            <p className="text-[9px] text-indigo-600 dark:text-indigo-400 font-mono tracking-widest uppercase">Analytics Suite</p>
+            <h1 className="font-extrabold text-sm text-slate-950 tracking-wider">LEARNFLOW</h1>
+            <p className="text-[9px] text-amber-600 font-mono tracking-widest uppercase">Analytics Suite</p>
           </div>
         </div>
 
@@ -34,19 +34,27 @@ export function Sidebar() {
                 to={link.to}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 border ${isActive
-                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/15'
-                    : 'text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/40 dark:hover:bg-slate-800/40'
+                    ? 'bg-amber-100 text-slate-950 border-amber-300 shadow-sm shadow-amber-200/60'
+                    : 'text-slate-900 border-transparent hover:text-slate-950 hover:bg-slate-100'
                   }`
                 }
               >
-                <Icon className="h-4.5 w-4.5" />
-                <span>{link.label}</span>
+                {({ isActive }) => (
+                  <>
+                    <Icon className={`h-4.5 w-4.5 ${isActive ? 'text-amber-500' : 'text-slate-900'}`} />
+                    <span>{link.label}</span>
+                  </>
+                )}
               </NavLink>
             );
           })}
         </nav>
       </div>
-      <div className="flex flex-col border-t border-slate-150 dark:border-slate-800">
+      <div className="flex flex-col border-t border-slate-200">
+        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 text-sm text-slate-600 rounded-b-none">
+          <p className="font-semibold text-slate-800">Need a quick path?</p>
+          <p className="mt-2 text-xs leading-5">Navigate to any section to instantly see what matters most in your learning journey.</p>
+        </div>
         {isGuest ? (
           <button
             onClick={logout}

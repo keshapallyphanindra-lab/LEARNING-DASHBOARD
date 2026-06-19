@@ -17,7 +17,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans grid-lines-bg transition-colors duration-300">
+    <div className="min-h-screen w-screen flex overflow-hidden bg-white text-slate-950 font-sans transition-colors duration-300">
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <Navbar />

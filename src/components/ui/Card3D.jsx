@@ -41,7 +41,7 @@ export function Card3D({ children, className = "", glowColor = "indigo", ...prop
         perspective: 1000
       }}
       transition={{ type: "spring", stiffness: 350, damping: 22 }}
-      className={`bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-300 relative overflow-hidden group shadow-sm ${glowShadows[glowColor] || ''} ${className}`}
+      className={`bg-white/90 dark:bg-slate-900/85 border border-slate-200/70 dark:border-slate-800/70 rounded-2xl p-5 flex flex-col justify-between transition-colors duration-300 relative overflow-hidden group shadow-2xl shadow-slate-900/5 dark:shadow-black/30 ${glowShadows[glowColor] || ''} ${className}`}
       {...props}
     >
       <div style={{ transform: "translateZ(25px)", transformStyle: "preserve-3d" }} className="w-full h-full">
